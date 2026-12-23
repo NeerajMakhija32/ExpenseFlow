@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="ExpenseFlow helps you manage income, expenses and personal finances.">
+
+    <meta name="theme-color" content="#0f172a">
+
+    <title>ExpenseFlow | Smart Expense Tracker</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <h2 class="logo">
+            <i class="fa-solid fa-wallet" aria-hidden="true"></i>
+            ExpenseFlow
+        </h2>
+
+        <nav>
+
+            <a href="#dashboard" class="nav-link active">
+                <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#transactions" class="nav-link">
+                <i class="fa-solid fa-circle-plus" aria-hidden="true"></i>
+                <span>Transactions</span>
+            </a>
+
+            <a href="#history" class="nav-link">
+                <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+                <span>History</span>
+            </a>
+
+            <a href="#analytics" class="nav-link">
+                <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
+                <span>Analytics</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-info">
+                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                <div>
+                    <h4>Local Storage</h4>
+                    <p>Your data stays in this browser.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+        <!-- Dashboard Header -->
+
+        <header id="dashboard">
+
+            <div class="header-content">
+
+                <div>
+                    <span class="welcome-label">PERSONAL FINANCE</span>
+                    <h1>Financial Dashboard</h1>
+                    <p>Track your money. Build better habits.</p>
+                </div>
+
+                <div class="current-date" id="current-date"></div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= SUMMARY CARDS ================= -->
+
+        <section class="summary-cards">
+
+            <div class="card balance">
+
+                <div class="card-top">
+                    <h3>Total Balance</h3>
+
+                    <div class="card-icon">
+                        <i class="fa-solid fa-wallet" aria-hidden="true"></i>
+                    </div>
+                </div>
+
+                <h2 id="balance">₹0.00</h2>
+                <p class="card-description">Available balance</p>
+
+            </div>
+
+            <div class="card income">
+
+                <div class="card-top">
+                    <h3>Total Income</h3>
+
+                    <div class="card-icon">
+                        <i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i>
+                    </div>
+                </div>
+
+                <h2 id="income">₹0.00</h2>
+                <p class="card-description">Total money earned</p>
+
+            </div>
+
+            <div class="card expense">
+
+                <div class="card-top">
+                    <h3>Total Expenses</h3>
+
+                    <div class="card-icon">
+                        <i class="fa-solid fa-arrow-trend-down" aria-hidden="true"></i>
+                    </div>
+                </div>
+
+                <h2 id="expense">₹0.00</h2>
+                <p class="card-description">Total money spent</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ADD TRANSACTION ================= -->
+
+        <section class="transaction-section" id="transactions">
+
+            <h2 id="form-title">
+                <i class="fa-solid fa-circle-plus section-icon" aria-hidden="true"></i>
+                Add Transaction
+            </h2>
+
+            <p>Manage your daily income and expenses.</p>
+
+            <form id="transaction-form">
+
+                <div class="form-group">
+
+                    <label for="description">Transaction Name</label>
+
+                    <input
+                        type="text"
+                        id="description"
+                        placeholder="e.g. Shopping, Salary"
+                        maxlength="100"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="amount">Amount (₹)</label>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="Enter amount"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="type">Transaction Type</label>
+
+                    <select id="type">
+
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="category">Category</label>
+
+                    <select id="category" required>
+
+                        <option>Salary</option>
+                        <option>Freelancing</option>
+                        <option>Business</option>
+                        <option>Investment</option>
+                        <option>Gift</option>
+                        <option>Food</option>
+                        <option>Shopping</option>
+                        <option>Travel</option>
+                        <option>Education</option>
+                        <option>Bills</option>
+                        <option>Entertainment</option>
+                        <option>Other</option>
+
+                    </select>
+
+                </div>
+
+                <button type="submit" class="add-btn">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                    Add Transaction
+                </button>
+
+                <button type="button" class="cancel-btn" id="cancel-edit" hidden>
+                    Cancel Editing
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- ================= TRANSACTION HISTORY ================= -->
+
+        <section class="history-section" id="history">
+
+            <div class="section-header">
+
+                <h2>
+                    <i class="fa-solid fa-clock-rotate-left section-icon" aria-hidden="true"></i>
+                    Transaction History
+                </h2>
+
+                <p>View and manage all your transactions.</p>
+
+            </div>
+
+            <!-- Search and Filter -->
+
+            <div class="history-controls">
+
+                <input
+                    type="search"
+                    id="search-input"
+                    placeholder="Search transactions..."
+                    aria-label="Search transactions"
+                >
+
+                <select id="filter-type" aria-label="Filter transactions">
+
+                    <option value="all">All Transactions</option>
+                    <option value="income">Income Only</option>
+                    <option value="expense">Expenses Only</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Transaction Table -->
+
+            <div class="table-container">
+
+                <table class="transaction-table">
+
+                    <thead>
+
+                        <tr>
+                            <th scope="col">Transaction</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Type</th>
+                            <th scope="col">Amount</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="transaction-list"></tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Empty State -->
+
+            <div class="empty-state" id="empty-state">
+
+                <div class="empty-icon">
+                    <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+                </div>
+
+                <h3>No transactions to display</h3>
+                <p>Your matching transactions will appear here.</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FINANCIAL ANALYTICS ================= -->
+
+        <section class="analytics-section" id="analytics">
+
+            <div class="section-header">
+
+                <h2>
+                    <i class="fa-solid fa-chart-pie section-icon" aria-hidden="true"></i>
+                    Financial Analytics
+                </h2>
+
+                <p>Understand your spending habits and financial performance.</p>
+
+            </div>
+
+            <div class="analytics-grid">
+
+                <!-- Bar Chart -->
+
+                <div class="chart-card">
+
+                    <h3>Income vs Expenses</h3>
+                    <p>Compare your earnings and spending.</p>
+
+                    <div class="chart-container">
+
+                        <canvas
+                            id="incomeExpenseChart"
+                            role="img"
+                            aria-label="Income versus expenses chart">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Doughnut Chart -->
+
+                <div class="chart-card">
+
+                    <h3>Expense Breakdown</h3>
+                    <p>See where your money goes.</p>
+
+                    <div class="chart-container">
+
+                        <canvas
+                            id="expenseCategoryChart"
+                            role="img"
+                            aria-label="Expenses by category chart">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer class="footer">
+
+            <p>&copy; 2026 ExpenseFlow. All rights reserved.</p>
+
+            <p>
+                Designed & Developed with
+                <i class="fa-solid fa-heart footer-heart" aria-hidden="true"></i>
+                by <strong>Neeraj Makhija</strong>
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <!-- ================= TOAST NOTIFICATIONS ================= -->
+
+    <div
+        id="toast-container"
+        class="toast-container"
+        aria-live="polite">
+    </div>
+
+
+    <!-- Chart.js Library -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+
+    <!-- Custom JavaScript -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
